@@ -5,6 +5,8 @@ export type Debrief = {
   debut?: string;
   fin?: string;
   heures?: number;
+  // The team said yes and RH said no.
+  refus_rh?: string;
 };
 
 export const DECISIONS = { oui: "Oui", non: "Non" } as const;

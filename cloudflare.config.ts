@@ -21,6 +21,8 @@ export default defineConfig({
       CLOUDFLARE_AI_TOKEN: bindings.secret(),
       SLACK_BOT_TOKEN: bindings.secret(),
       SLACK_CHANNEL_ID: bindings.secret(),
+      CODE_RH: bindings.secret(),
+      CODE_RESTAURANT: bindings.secret(),
     },
   }),
 });

@@ -46,7 +46,10 @@ Don't copy Fuga's logo, fonts, illustrations or photos. The wordmark is plain te
 | Date | `jour`, `jourLong`, `heure` and `jourHeure` in `lib/dates.ts` (Paris time) |
 | Form | `FieldGroup`, `Field`, `FieldLabel`, then `Input` or `Textarea` |
 | Choice of 2 to 4 options | `ChoiceField` |
-| Sending a form | `SubmitButton`, one per form |
+| RH profile, new or corrected | `CandidateForm` |
+| Login | `LoginForm` |
+| Moving a trial, refusing a candidate | `TrialDateForm`, `RefusalForm`: one quiet button, the form opens on tap |
+| Sending a form | `Button` with `type="submit"`, disabled while sending, errors in `FieldError` |
 | Other action | `Button`: `default`, `outline`, `ghost`, `destructive` |
 | Empty list, error, not found | `Message` |
 

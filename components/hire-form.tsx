@@ -15,6 +15,8 @@ export function HireForm({ candidat: c }: { candidat: Pick<Candidat, "id" | "ema
 
   return (
     <form
+      // Sent before the page is ready, a form would otherwise put its content in the address.
+      method="post"
       onSubmit={(e) => {
         e.preventDefault();
         const form = new FormData(e.currentTarget);

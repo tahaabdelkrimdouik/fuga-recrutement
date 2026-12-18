@@ -34,6 +34,8 @@ export function ReportForm({ id, rapport, essaiMin }: { id: string; rapport: Rap
   return (
     // onSubmit and not action: React empties the form after an action, and an error would lose the corrections.
     <form
+      // Sent before the page is ready, a form would otherwise put its content in the address.
+      method="post"
       onSubmit={(e) => {
         e.preventDefault();
         const form = new FormData(e.currentTarget);

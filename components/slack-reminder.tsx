@@ -6,10 +6,10 @@ import { Note } from "@/components/info-list";
 import { Button } from "@/components/ui/button";
 import { FieldError } from "@/components/ui/field";
 
-type Props = { id: string; texte: string; quand: string; programme: boolean; passe: boolean };
+type Props = { id: string; texte: string; quand: string; programme: boolean; passe: boolean; peutAgir: boolean };
 
 /** What the team will read in Slack, when it leaves, and a button to see it now. */
-export function SlackReminder({ id, texte, quand, programme, passe }: Props) {
+export function SlackReminder({ id, texte, quand, programme, passe, peutAgir }: Props) {
   const [erreur, setErreur] = useState("");
   const [teste, setTeste] = useState(false);
   const [envoi, demarrer] = useTransition();
@@ -29,14 +29,16 @@ export function SlackReminder({ id, texte, quand, programme, passe }: Props) {
       <p className={programme ? "font-medium" : "text-destructive"}>
         {!programme ? "Le rappel n'est pas programmé" : passe ? "Rappel envoyé" : `Départ prévu ${quand}`}
       </p>
-      {!programme && (
+      {!programme && peutAgir && (
         <Button disabled={envoi} onClick={() => lancer(() => programmerRappel(id))}>
           Programmer le rappel
         </Button>
       )}
-      <Button variant="outline" disabled={envoi} onClick={() => lancer(() => testerRappel(id), () => setTeste(true))}>
-        Envoyer un test maintenant
-      </Button>
+      {peutAgir && (
+        <Button variant="outline" disabled={envoi} onClick={() => lancer(() => testerRappel(id), () => setTeste(true))}>
+          Envoyer un test maintenant
+        </Button>
+      )}
       <div role="status">{teste && <p className="text-sm text-muted-foreground">Test envoyé dans Slack. Le rappel prévu ne change pas.</p>}</div>
       {erreur && <FieldError>{erreur}</FieldError>}
     </>

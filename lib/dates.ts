@@ -15,6 +15,9 @@ const enParis = (date: Date) => date.toLocaleString("sv-SE", { timeZone: "Europe
 /** Now, in the format of a date field. */
 export const parisMaintenant = () => enParis(new Date()).slice(0, 16);
 
+/** A stored date, in the format of a date field. */
+export const utcVersParis = (iso: string) => enParis(new Date(iso)).slice(0, 16);
+
 /** "2027-01-12T18:00" typed in a date field means Paris time, whatever the phone or the server says. */
 export function parisVersUtc(local: string): string | null {
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(local)) return null;

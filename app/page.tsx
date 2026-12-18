@@ -4,6 +4,7 @@ import { Section } from "@/components/section";
 import { OUVERTES, StageFilter } from "@/components/stage-filter";
 import { TicketList, type CandidatResume } from "@/components/ticket";
 import { Button } from "@/components/ui/button";
+import { exigerRole } from "@/lib/acces";
 import { db, ETAPES, type Etape } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
@@ -11,6 +12,7 @@ export const dynamic = "force-dynamic";
 const ORDRE: Etape[] = ["validation", "essai", "entretien", "embauche", "refuse"];
 
 export default async function Home({ searchParams }: { searchParams: Promise<{ etape?: string }> }) {
+  const role = await exigerRole();
   const choix = (await searchParams).etape;
   const active = OUVERTES.find((e) => e === choix);
 
@@ -29,9 +31,11 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ e
       <PageHeader
         title="Candidats"
         action={
-          <Button asChild>
-            <a href="/candidats/nouveau">Ajouter</a>
-          </Button>
+          role === "rh" && (
+            <Button asChild>
+              <a href="/candidats/nouveau">Ajouter</a>
+            </Button>
+          )
         }
       />
       <StageFilter nombres={nombres} active={active} />

@@ -23,6 +23,8 @@ export function DebriefForm({ id, contrat, aujourdhui }: Props) {
   return (
     // onSubmit and not action: React empties the form after an action, and an error would lose the text.
     <form
+      // Sent before the page is ready, a form would otherwise put its content in the address.
+      method="post"
       onSubmit={(e) => {
         e.preventDefault();
         const form = new FormData(e.currentTarget);

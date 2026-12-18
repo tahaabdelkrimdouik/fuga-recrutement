@@ -2,6 +2,7 @@ import { env } from "cloudflare:workers";
 import { createClient } from "@supabase/supabase-js";
 import type { Debrief } from "@/lib/debrief";
 import type { Rapport, Replique } from "@/lib/rapport";
+import type { Role } from "@/lib/session";
 
 export const vars = env as unknown as Record<string, string>;
 
@@ -38,14 +39,17 @@ export type Candidat = {
 
 export type Etape = "entretien" | "essai" | "validation" | "embauche" | "refuse";
 
-// rang: position on the StageRail (0 = appel RH, already done when the fiche exists).
-export const ETAPES: Record<Etape, { label: string; court: string; qui: string | null; rang: number }> = {
-  entretien: { label: "Entretien à faire", court: "Entretien", qui: "Manager ou chef", rang: 1 },
-  essai: { label: "Essai planifié", court: "Essai", qui: "Équipe du restaurant", rang: 2 },
-  validation: { label: "À valider", court: "Validation", qui: "RH", rang: 3 },
-  embauche: { label: "Embauché", court: "Embauche", qui: null, rang: 4 },
-  refuse: { label: "Non retenu", court: "Refus", qui: null, rang: 0 },
+// role: the only access that can act at this step. rang: position on the StageRail (0 = appel RH, already done when the fiche exists).
+export const ETAPES: Record<Etape, { label: string; court: string; qui: string | null; role: Role | null; rang: number }> = {
+  entretien: { label: "Entretien à faire", court: "Entretien", qui: "Manager ou chef", role: "resto", rang: 1 },
+  essai: { label: "Essai planifié", court: "Essai", qui: "Équipe du restaurant", role: "resto", rang: 2 },
+  validation: { label: "À valider", court: "Validation", qui: "RH", role: "rh", rang: 3 },
+  embauche: { label: "Embauché", court: "Embauche", qui: null, role: null, rang: 4 },
+  refuse: { label: "Non retenu", court: "Refus", qui: null, role: null, rang: 0 },
 };
+
+// After the debrief, changing the contract would no longer match its dates.
+export const MODIFIABLES: Etape[] = ["entretien", "essai"];
 
 export const POSTES = { salle: "Salle", cuisine: "Cuisine" } as const;
 export const CONTRATS = { CDI: "CDI", CDD: "CDD", extra: "Extra" } as const;
