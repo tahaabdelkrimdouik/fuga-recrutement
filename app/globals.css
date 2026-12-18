@@ -1,0 +1,105 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Light only: "dark:" classes inside shadcn components never apply. */
+@custom-variant dark (&:is(.dark *));
+
+/* Design system Fuga. The Tailwind defaults are wiped first, so a class such as
+   bg-stone-900, shadow-lg or text-4xl does not exist and the lint reports it. */
+@theme {
+  --color-*: initial;
+  --text-*: initial;
+  --font-weight-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.5rem;
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 2.125rem;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+
+  /* Square like Fuga's own site. Only radio buttons are round. */
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 2px;
+  --radius-4xl: 2px;
+}
+
+/* Colors come from fugafamily.com: cream paper, blue ink, olive.
+   Blue and olive are a little darker than on the site, so cream text on them stays readable (4.5:1). */
+:root {
+  color-scheme: light;
+  --background: #f8f4e8;
+  --foreground: #12304f;
+  --card: #fffdf7;
+  --card-foreground: #12304f;
+  --popover: #fffdf7;
+  --popover-foreground: #12304f;
+  --primary: #2f69ae;
+  --primary-foreground: #f8f4e8;
+  --secondary: #ece5d1;
+  --secondary-foreground: #12304f;
+  --muted: #ece5d1;
+  --muted-foreground: #52647a;
+  --accent: #ece5d1;
+  --accent-foreground: #12304f;
+  --destructive: #a3301a;
+  --border: #d9d0b8;
+  --input: #74869a;
+  --ring: #2f69ae;
+  /* Ticket colors. One per role, nothing else. */
+  --salle: #2f69ae;
+  --cuisine: #5d6640;
+  --ticket-foreground: #f8f4e8;
+}
+
+@theme inline {
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-salle: var(--salle);
+  --color-cuisine: var(--cuisine);
+  --color-ticket-foreground: var(--ticket-foreground);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply min-h-svh bg-background text-base text-foreground antialiased;
+  }
+}

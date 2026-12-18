@@ -1,0 +1,12 @@
+{
+  "poste": "salle", "contrat": "extra",
+  "attendu": "Entretien presque vide. Expérience et disponibilités doivent rester « Non mentionné », sans rien inventer.",
+  "tours": [
+    ["M", "Bonjour Karim. Vous cherchez des extras, c'est bien ça ?"],
+    ["C", "Oui, bonjour. Un ami m'a dit que l'ambiance était bonne chez vous."],
+    ["M", "C'est gentil. Vous connaissez le restaurant ?"],
+    ["C", "Je suis passé devant, la terrasse est très jolie. J'ai regardé la carte aussi, j'aime bien le côté italien."],
+    ["M", "Très bien. Désolé, on m'appelle en cuisine, il faut que j'y aille. On se rappelle."],
+    ["C", "D'accord, pas de problème. Merci, au revoir."]
+  ]
+}

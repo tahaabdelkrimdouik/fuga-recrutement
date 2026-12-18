@@ -1,0 +1,75 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "jsx-a11y", "typescript", "import"],
+  "jsPlugins": [{ "name": "better-tailwindcss", "specifier": "eslint-plugin-better-tailwindcss" }],
+  "settings": { "better-tailwindcss": { "entryPoint": "app/globals.css" } },
+  "categories": { "correctness": "error" },
+  "ignorePatterns": ["dist", ".next", ".vinext", ".cloudflare", ".wrangler"],
+  "rules": {
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "better-tailwindcss/no-unknown-classes": "error",
+    "better-tailwindcss/no-conflicting-classes": "error"
+  },
+  "overrides": [
+    {
+      "files": ["app/**/*.tsx", "components/*.tsx"],
+      "rules": {
+        "react/forbid-dom-props": ["error", { "forbid": [{ "propName": "style", "message": "No inline style. Use a token class inside components/." }] }],
+        "react/forbid-component-props": ["error", {
+          "forbid": [
+            { "propName": "style", "message": "No inline style on components." },
+            { "propName": "className", "allowedFor": ["ArrowLeft", "ChevronRight", "Check"], "message": "Components are not restyled from outside. Use a variant, or wrap it in a layout div." }
+          ]
+        }],
+        "react/forbid-elements": ["error", {
+          "forbid": [
+            { "element": "button", "message": "Use Button or SubmitButton." },
+            { "element": "input", "message": "Use Input inside Field, or ChoiceField." },
+            { "element": "textarea", "message": "Use Textarea inside Field." },
+            { "element": "select", "message": "Use ChoiceField, or add the shadcn select." },
+            { "element": "label", "message": "Use FieldLabel." },
+            { "element": "fieldset", "message": "Use FieldSet." },
+            { "element": "dialog", "message": "Add the shadcn dialog." },
+            { "element": "table", "message": "Use InfoList or TicketList." },
+            { "element": "hr", "message": "Use Separator." }
+          ]
+        }]
+      }
+    },
+    {
+      "files": ["components/*.tsx"],
+      "rules": {
+        "better-tailwindcss/no-restricted-classes": ["error", {
+          "restrict": [
+            { "pattern": "^.*[\\[(].*$", "message": "No arbitrary value. Use a token from app/globals.css." },
+            { "pattern": "^(.*!|!.*)$", "message": "No !important." },
+            { "pattern": "^dark:.*$", "message": "The app is light only." },
+            { "pattern": "^(.*:)?-?(p|m|gap|space)[trblxyse]?-(?!([xy]-)?(0|px|auto|1|2|3|4|6|8|16)$).*$", "message": "Spacing scale: 1, 2, 3, 4, 6, 8, 16." },
+            { "pattern": "^(.*:)?(uppercase|italic|animate-.*|bg-linear.*|bg-gradient.*|shadow.*|blur.*)$", "message": "Not part of the design system." }
+          ]
+        }]
+      }
+    },
+    {
+      "files": ["app/**/*.tsx"],
+      "rules": {
+        "better-tailwindcss/no-restricted-classes": ["error", {
+          "restrict": [
+            {
+              "pattern": "^(?!(flex|flex-col|flex-wrap|flex-1|grid|grid-cols-[1-3]|col-span-[1-3]|items-(start|center|end|baseline)|justify-(start|center|end|between)|gap-(2|4|8)|w-full|min-w-0)$).*$",
+              "message": "Pages only place things (flex, grid, gap-2, gap-4, gap-8). Colors, type, borders and padding live in components/."
+            }
+          ]
+        }],
+        "react/forbid-elements": ["error", {
+          "forbid": ["button", "input", "textarea", "select", "label", "fieldset", "dialog", "table", "hr", "h1", "h2", "h3", "h4", "dl", "header", "main", "section"]
+        }],
+        "no-restricted-imports": ["error", {
+          "patterns": [
+            { "group": ["radix-ui", "@radix-ui/*", "class-variance-authority", "cn", "lucide-react", "@/lib/utils"], "message": "Pages use components/, not the building blocks." }
+          ]
+        }]
+      }
+    }
+  ]
+}

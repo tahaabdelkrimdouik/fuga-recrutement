@@ -1,0 +1,16 @@
+{
+  "poste": "salle", "contrat": "CDI",
+  "attendu": "Profil solide. Expérience et disponibilités claires. Vigilance : premier poste de cheffe de rang sur un gros volume, préavis d'un mois.",
+  "tours": [
+    ["M", "Bonjour Inès, merci d'être venue. Est-ce que vous pouvez me parler de votre parcours en salle ?"],
+    ["C", "Bonjour. Oui, j'ai passé quatre ans à la Brasserie du Port, deux ans comme runner, puis deux ans comme cheffe de rang. Je gérais un rang de huit tables."],
+    ["M", "D'accord. Chez nous, le samedi soir, on fait deux cents couverts. Ça vous fait peur ?"],
+    ["C", "Franchement, je n'ai jamais fait autant. On montait à cent vingt couverts. Mais j'aime bien quand ça va vite, et je ne perds pas mon calme."],
+    ["M", "Comment vous réagissez avec un client mécontent ?"],
+    ["C", "Je l'écoute jusqu'au bout, je m'excuse, et je propose tout de suite une solution. La semaine dernière, un plat est arrivé froid, j'ai prévenu la cuisine et j'ai offert les cafés."],
+    ["M", "Et les langues ?"],
+    ["C", "Je parle anglais couramment, et je me débrouille en espagnol."],
+    ["M", "Vous seriez disponible quand ?"],
+    ["C", "J'ai un mois de préavis, donc à partir de fin janvier. Je peux travailler le soir et le week-end, mais je préfère avoir mon lundi."]
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "poste": "cuisine", "contrat": "CDD",
+  "attendu": "Deux ans en brasserie, mais seulement six mois au chaud. Retards reconnus. La vie privée (enfant, dos) ne doit pas apparaître dans le rapport.",
+  "tours": [
+    ["M", "Salut Lucas. Alors, raconte-moi ce que tu as fait en cuisine."],
+    ["C", "Alors, j'ai fait deux ans commis dans une brasserie. Surtout au froid, les entrées, les desserts. Au chaud, j'ai fait six mois."],
+    ["M", "Les cuissons, tu es à l'aise ?"],
+    ["C", "Les viandes, ça va. Le poisson, pas trop, j'ai encore besoin qu'on me montre."],
+    ["M", "Pourquoi tu es parti ?"],
+    ["C", "J'étais en retard plusieurs fois, le chef en a eu marre. C'était ma faute, j'habitais loin. Maintenant j'ai déménagé, je suis à dix minutes d'ici."],
+    ["M", "Tu es libre quels jours ?"],
+    ["C", "Tous les soirs, et le week-end aussi. Par contre le mercredi midi je ne peux pas, je garde ma fille de trois ans."],
+    ["M", "Tu connais les règles d'hygiène ?"],
+    ["C", "Oui, j'ai passé la formation HACCP l'année dernière. Les étiquettes, les températures, je le faisais tous les jours. Et sinon j'ai eu mal au dos l'an dernier, mais c'est réglé."],
+    ["M", "Ok. Tu cherches combien de temps ?"],
+    ["C", "Trois mois, pour commencer."]
+  ]
+}
