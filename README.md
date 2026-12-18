@@ -4,6 +4,36 @@ Module qui suit un candidat de l'appel RH à la décision d'embauche, testable s
 
 App : https://fuga-recrutement.douikkarim9.workers.dev (candidats fictifs uniquement)
 
+## Tester en 5 minutes
+
+Les deux codes d'accès sont dans l'email. Les candidats sont fictifs : tu peux tout modifier.
+
+**Avec le code restaurant**
+
+1. Ouvre **Thomas Leroy** et touche « Enregistrer l'entretien ». Accepte le micro.
+2. Joue un court entretien, au calme. Par exemple : « J'ai travaillé un an comme serveur. Je ne connais pas bien les vins. Je suis libre tous les soirs sauf le dimanche. »
+3. Touche « Arrêter et analyser ». Le rapport arrive en une dizaine de secondes.
+4. Corrige le rapport, choisis une date d'essai et valide. La fiche montre le rappel Slack et le créneau prévu pour Skello.
+5. Remplis le débrief : réponds oui, explique pourquoi et donne les dates du CDD.
+
+**Avec le code RH** (bouton « Changer d'accès », en haut)
+
+6. Rouvre Thomas, ajoute un email et valide l'embauche. La fiche prévue pour Payfit s'affiche.
+
+Pour aller plus vite, ces fiches sont déjà à une étape précise :
+
+| Candidat | Accès | À voir |
+| --- | --- | --- |
+| Lucas Martin | Restaurant | Un brouillon de l'IA, avec une phrase « à vérifier » |
+| Camille Roux | Restaurant | Le rappel Slack, l'essai à déplacer, le débrief d'un CDI |
+| Yanis Moreau | RH | Une embauche à valider ou à refuser |
+| Inès Caron | RH | La fiche Payfit |
+| Karim Benali | Les deux | Un candidat non retenu |
+
+Les messages partent dans mon Slack de test. L'app montre le texte exact.
+
+Si le micro est bloqué, autorise-le dans les réglages du navigateur, ou choisis un fichier audio. Il y en a quatre dans `tests/audio/`.
+
 ## Le parcours
 
 1. Les RH créent la fiche après l'appel : CV, poste, contrat, notes.
