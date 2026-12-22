@@ -1,10 +1,11 @@
 import { env } from "cloudflare:workers";
 import { createClient } from "@supabase/supabase-js";
 import type { Debrief } from "@/lib/debrief";
-import type { Rapport, Replique } from "@/lib/rapport";
+import type { AppelIA, Rapport, Replique } from "@/lib/rapport";
 import type { Role } from "@/lib/session";
 
 export const vars = env as unknown as Record<string, string>;
+export const ia = () => (env as unknown as { AI: { run: AppelIA } }).AI;
 
 // Server only: the secret key bypasses RLS, never send it to the browser.
 export function db() {

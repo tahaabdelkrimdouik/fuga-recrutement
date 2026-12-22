@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { roleActuel } from "@/lib/acces";
 import { parisMaintenant, parisVersUtc } from "@/lib/dates";
-import { CONTRATS, db, ETAPES, MODIFIABLES, POSTES, vars, type Candidat, type Etape } from "@/lib/db";
+import { CONTRATS, db, ETAPES, ia, MODIFIABLES, POSTES, vars, type Candidat, type Etape } from "@/lib/db";
 import { lireDebrief } from "@/lib/debrief";
 import { lireFiche } from "@/lib/fiche";
 import { rediger, relire, transcrire } from "@/lib/rapport";
@@ -57,10 +57,7 @@ export async function redigerRapport(id: string): Promise<Resultat> {
   const c = await lire(id);
   if (!c?.transcription) return { erreur: "Pas de transcription pour cet entretien." };
   try {
-    const rapport = await rediger(c.transcription, POSTES[c.poste], CONTRATS[c.contrat], {
-      compte: vars.CLOUDFLARE_ACCOUNT_ID,
-      cle: vars.CLOUDFLARE_AI_TOKEN,
-    });
+    const rapport = await rediger(c.transcription, POSTES[c.poste], CONTRATS[c.contrat], (modele, requete) => ia().run(modele, requete));
     return ecrire(id, { rapport });
   } catch (e) {
     console.error(e);

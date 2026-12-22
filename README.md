@@ -2,7 +2,7 @@
 
 Module qui suit un candidat de l'appel RH à la décision d'embauche, testable sur téléphone.
 
-App : https://fuga-recrutement.douikkarim9.workers.dev (candidats fictifs uniquement)
+App : https://fuga-recrutement.douikkarim5.workers.dev (candidats fictifs uniquement)
 
 ## Tester en 5 minutes
 
@@ -62,11 +62,11 @@ Skello et Payfit sont simulés : l'écran montre ce qui serait envoyé.
 
 ## Lancer le projet
 
-Il faut Node 24, un projet Supabase, un compte ElevenLabs, un jeton Cloudflare Workers AI et une app Slack avec le droit `chat:write`.
+Il faut Node 24, un projet Supabase, un compte Cloudflare, un compte ElevenLabs et une app Slack avec le droit `chat:write`.
 
 1. Exécuter `supabase/schema.sql` dans l'éditeur SQL de Supabase.
 2. Mettre l'adresse du projet Supabase dans `cloudflare.config.ts`.
-3. Copier `.dev.vars.example` vers `.dev.vars` et remplir les clés. `CODE_RH` et `CODE_RESTAURANT` sont à inventer, en minuscules.
+3. Copier `.dev.vars.example` vers `.dev.vars` et remplir les clés. Les deux clés `CLOUDFLARE_` ne servent qu'au script `essai-ia.mjs` : l'app utilise directement l'IA de son compte Cloudflare. `CODE_RH` et `CODE_RESTAURANT` sont à inventer, en minuscules.
 4. `npm install`, puis `npm run dev`.
 
 ## Vérifier

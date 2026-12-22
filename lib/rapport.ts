@@ -126,27 +126,21 @@ Exemple. Réplique : « J'ai fait un an de plonge au Bistrot Vert. Le bar, je n'
 
 export const MODELE = "@cf/mistralai/mistral-small-3.1-24b-instruct";
 
-type Acces = { compte: string; cle: string };
+type Requete = { messages: { role: string; content: string }[]; temperature: number; max_tokens: number; response_format: object };
+/** The app calls the model through the Cloudflare binding, scripts/essai-ia.mjs through the web API. */
+export type AppelIA = (modele: string, requete: Requete) => Promise<unknown>;
 
-export async function rediger(repliques: Replique[], poste: string, contrat: string, { compte, cle }: Acces, modele = MODELE): Promise<Rapport> {
+export async function rediger(repliques: Replique[], poste: string, contrat: string, appeler: AppelIA, modele = MODELE): Promise<Rapport> {
   const transcription = repliques.map((r) => `${r.qui} : ${r.texte}`).join("\n");
-  const data = (await json(
-    "Cloudflare",
-    await fetch(`https://api.cloudflare.com/client/v4/accounts/${compte}/ai/v1/chat/completions`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${cle}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        model: modele,
-        temperature: 0,
-        max_tokens: 3000,
-        messages: [
-          { role: "system", content: CONSIGNES },
-          { role: "user", content: `Poste : ${poste}. Contrat : ${contrat}.\n\n<transcription>\n${transcription}\n</transcription>` },
-        ],
-        response_format: { type: "json_schema", json_schema: { name: "rapport_entretien", strict: true, schema: SCHEMA } },
-      }),
-    }),
-  )) as { choices: { message: { content: string | Rapport } }[] };
+  const data = (await appeler(modele, {
+    temperature: 0,
+    max_tokens: 3000,
+    messages: [
+      { role: "system", content: CONSIGNES },
+      { role: "user", content: `Poste : ${poste}. Contrat : ${contrat}.\n\n<transcription>\n${transcription}\n</transcription>` },
+    ],
+    response_format: { type: "json_schema", json_schema: { name: "rapport_entretien", strict: true, schema: SCHEMA } },
+  })) as { choices: { message: { content: string | Rapport } }[] };
   const { content } = data.choices[0].message;
   return verifierCitations(typeof content === "string" ? (JSON.parse(content) as Rapport) : content, repliques);
 }
